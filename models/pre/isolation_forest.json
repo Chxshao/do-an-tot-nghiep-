@@ -1,0 +1,11 @@
+{
+  "threshold": -0.05710024293298688,
+  "threshold_strategy": "validation_f1",
+  "score_kind": "Isolation Forest",
+  "feature_version": 5,
+  "feature_set": "pre",
+  "split_strategy": "temporal",
+  "score_sign": -1,
+  "decision_mode": "score_threshold",
+  "best_iteration": null
+}

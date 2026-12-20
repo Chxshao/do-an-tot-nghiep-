@@ -1,0 +1,6 @@
+{
+  "model": "XGBoost",
+  "selection_metric": "validation_auc_pr",
+  "validation_auc_pr": 0.7966645443642547,
+  "validation_auc_roc": 0.9995547798690517
+}

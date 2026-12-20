@@ -1,0 +1,183 @@
+{
+  "manifest_version": 1,
+  "trained_at_utc": "2026-12-09T17:09:16.300290+00:00",
+  "dataset": {
+    "path": "data\\PS_20174392719_1491204439457_log.csv",
+    "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+    "bytes": 493534783,
+    "modified_at_utc": "2026-10-01T13:47:13.372861+00:00",
+    "rows_used": 124760,
+    "rows_in_file": 6362620,
+    "row_selection": "all_fraud_stratified_normal_sample",
+    "labels": {
+      "normal": 116547,
+      "fraud": 8213
+    },
+    "source_labels": {
+      "normal": 6354407,
+      "fraud": 8213
+    },
+    "source_scope": "full_file",
+    "full_dataset_labels": {
+      "normal": 6354407,
+      "fraud": 8213
+    }
+  },
+  "splits": {
+    "train": {
+      "rows": 85529,
+      "normal": 81886,
+      "fraud": 3643
+    },
+    "validation": {
+      "rows": 18451,
+      "normal": 17887,
+      "fraud": 564
+    },
+    "test": {
+      "rows": 20780,
+      "normal": 16774,
+      "fraud": 4006
+    }
+  },
+  "parameters": {
+    "rows_requested": 124760,
+    "rows_after_memory_cap": 124760,
+    "available_memory_at_start_bytes": 1271586816,
+    "memory_reserve_bytes": 536870912,
+    "evaluation_weighting": "temporal_period_and_class_sampling_frequency",
+    "target_recall": null,
+    "split_strategy": "temporal",
+    "temporal_boundaries": [
+      323.0,
+      378.0
+    ],
+    "feature_set": "pre",
+    "balance_rule_used_for_prediction": false,
+    "estimators": 200,
+    "contamination": 0.0015,
+    "maximum_epochs": 15,
+    "split_ratios": {
+      "train": 0.7015328591052113,
+      "validation": 0.15408998179995034,
+      "test": 0.14437715909483828
+    },
+    "random_state": 42,
+    "feature_version": 5,
+    "feature_columns": [
+      "amount",
+      "oldbalanceOrg",
+      "oldbalanceDest",
+      "type_CASH_IN",
+      "type_CASH_OUT",
+      "type_DEBIT",
+      "type_PAYMENT",
+      "type_TRANSFER"
+    ]
+  },
+  "software": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "tensorflow": "2.22.0"
+  },
+  "source_sha256": {
+    "train_models.py": "ed8ede41c0b4b5089bd5c3f0d72a1da582edde7d2ec3bf8ca802a3d86be633e8",
+    "preprocessing.py": "bb9d6a4b651cd0bc98511e52ed22168e21e32f83a6da47e8496dd27c6e02cfb1",
+    "predict.py": "fdd957ec5ebb002510944f2ed339ffcfed91a19a4dd8aa3b959f257b0c019b59"
+  },
+  "models": {
+    "Isolation Forest": {
+      "file": "isolation_forest.pkl",
+      "sha256": "bdfe7c59d4c95124d2585516a85f31e668c1981250c36afc42f1ab160dec1f59",
+      "metadata_file": "isolation_forest.json",
+      "metadata_sha256": "57f370b4ef33a99bd1ba499ff330ea2dfc25a9baf2311ea35d25df4fa4f92149",
+      "threshold": -0.05710024293298688,
+      "threshold_strategy": "validation_f1",
+      "score_sign": -1,
+      "feature_version": 5,
+      "feature_set": "pre",
+      "split_strategy": "temporal",
+      "decision_mode": "score_threshold",
+      "best_iteration": null
+    },
+    "Random Forest": {
+      "file": "random_forest.pkl",
+      "sha256": "d24c834d279f1f666665a29cadc25f84bde55011a143d5dae272e485c34cbb9c",
+      "metadata_file": "random_forest.json",
+      "metadata_sha256": "9806d50b638bcaa58c5710118952b838788fa63c6337e3389c358107bcffd34b",
+      "threshold": 0.899452541527269,
+      "threshold_strategy": "validation_f1",
+      "score_sign": 1,
+      "feature_version": 5,
+      "feature_set": "pre",
+      "split_strategy": "temporal",
+      "decision_mode": "score_threshold",
+      "best_iteration": null
+    },
+    "XGBoost": {
+      "file": "xgboost.pkl",
+      "sha256": "a7abc46b087c3226c9f99da9a8ac4643628ebdd3875e3e81af6735c82224cef5",
+      "metadata_file": "xgboost.json",
+      "metadata_sha256": "ab6f5e1acc289602ac298b55a6f4d1dafec29a48361806206dbbe489ed6fbcd2",
+      "threshold": 0.9974936246871948,
+      "threshold_strategy": "validation_f1",
+      "score_sign": 1,
+      "feature_version": 5,
+      "feature_set": "pre",
+      "split_strategy": "temporal",
+      "decision_mode": "score_threshold",
+      "best_iteration": 199
+    },
+    "ANN": {
+      "file": "ann.keras",
+      "sha256": "dc437e2d66a86c7df164fb9a1a4121f7887d30668b9a5323d73d7c3d572940f8",
+      "metadata_file": "ann.json",
+      "metadata_sha256": "b97d2d68627c78037cb33a59d8a98e6611c69bfe6421367584226acac0313a9e",
+      "threshold": 0.9871252775192261,
+      "threshold_strategy": "validation_f1",
+      "score_sign": 1,
+      "feature_version": 5,
+      "feature_set": "pre",
+      "split_strategy": "temporal",
+      "decision_mode": "score_threshold",
+      "best_iteration": null
+    },
+    "Autoencoder": {
+      "file": "autoencoder.keras",
+      "sha256": "0497a776f71088004fec4ebf86a23acf55be470c5cf500a192a0c5e02efc3142",
+      "metadata_file": "autoencoder.json",
+      "metadata_sha256": "6ed3c26c08f60ab81151084fe7090836951b79f40374122ce59e4b39fadf9278",
+      "threshold": 0.12922883033752441,
+      "threshold_strategy": "validation_f1",
+      "score_sign": 1,
+      "feature_version": 5,
+      "feature_set": "pre",
+      "split_strategy": "temporal",
+      "decision_mode": "score_threshold",
+      "best_iteration": null
+    }
+  },
+  "shared_artifacts": {
+    "scaler": {
+      "file": "scaler.pkl",
+      "sha256": "efb8861f816435b143440390f62e1eed9c683547ec808afffd6a2934d886b666"
+    },
+    "feature_names": {
+      "file": "feature_names.pkl",
+      "sha256": "ab76e1df8f78db4a8e62144c9b220accc89debad4e6835fed36742b4b142496d"
+    }
+  },
+  "reports": {
+    "metrics.csv": "b3bf1a3f715e2cacfc3cf6aef607bcc0c62014e78d6b2e57f20d09eace489c4a",
+    "metrics.json": "03a131af9d750d85777e725832097c360e461fc85a44ceb27eff8b7a30fc5a26",
+    "consensus_metrics.json": "f59a5935f0d9319fde34c067307251ce9289fb3e02dc5c35664035387e091a0b",
+    "recommendation.json": "790ec4159ae950408365b972ab7cf8b3b0edce0c285c07eef7116345caca7e7b",
+    "precision_recall.png": "c0423c609e12bd161cdfb1936a6dacbf333c07870bc1827cc4a2813436ad1bb0",
+    "roc.png": "0c31a4032e06a6e0e6f49fcdf8afccbfeb25c22383812b4718f2ac25264b2311",
+    "confusion_matrices.png": "fcd76098242bfcdf62e86084c3355b7952a65b0d0e64fb0ebf6e9baf80b11672",
+    "feature_importance.png": "a7bebea342958940e3cd97b48c5d2cf0850eacf06231c8782b8e0104a987cb79"
+  }
+}

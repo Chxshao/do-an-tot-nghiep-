@@ -1,0 +1,11 @@
+{
+  "threshold": 0.4951178729534149,
+  "threshold_strategy": "validation_f1",
+  "score_kind": "Autoencoder",
+  "feature_version": 5,
+  "feature_set": "full",
+  "split_strategy": "temporal",
+  "score_sign": 1,
+  "decision_mode": "score_threshold",
+  "best_iteration": null
+}
